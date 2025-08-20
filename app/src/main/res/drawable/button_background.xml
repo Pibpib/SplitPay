@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background color -->
+    <item>
+        <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <solid android:color="@color/white"/> <!-- Background color (Red in this case) -->
+            <corners android:radius="5dp"/> <!-- Rounded corners -->
+        </shape>
+    </item>
+    <!-- Border -->
+    <item android:left="2dp" android:right="2dp" android:top="2dp" android:bottom="2dp">
+        <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <stroke android:color="#000000" android:width="2dp"/> <!-- Border color (Black) -->
+            <corners android:radius="5dp"/> <!-- Rounded corners (matching the background) -->
+        </shape>
+    </item>
+</layer-list>

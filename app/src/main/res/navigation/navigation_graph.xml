@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_graph.xml"
+    app:startDestination="@id/loginFragment">
+
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.splitpay.account.LoginFragment"
+        android:label="login_fragment"
+        tools:layout="@layout/login_fragment" >
+        <action
+            android:id="@+id/action_loginFragment_to_addBillFragment"
+            app:destination="@id/addBillFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.splitpay.account.RegisterFragment"
+        android:label="register_fragment"
+        tools:layout="@layout/register_fragment" >
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addBillFragment"
+        android:name="com.example.splitpay.addBill.AddBillFragment"
+        android:label="add_bill_fragment"
+        tools:layout="@layout/add_bill_fragment" >
+        <action
+            android:id="@+id/action_addBillFragment_to_billItemFragment"
+            app:destination="@id/billItemFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/billItemFragment"
+        android:name="com.example.splitpay.addBill.BillItemFragment"
+        android:label="bill_item_fragment"
+        tools:layout="@layout/bill_item_fragment" >
+        <action
+            android:id="@+id/action_billItemFragment_to_confirmBillFragment"
+            app:destination="@id/confirmBillFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/confirmBillFragment"
+        android:name="com.example.splitpay.history.ConfirmBillFragment"
+        android:label="confirm_bill_fragment"
+        tools:layout="@layout/confirm_bill_fragment" >
+        <argument
+            android:name="billId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_confirmBillFragment_to_addBillFragment"
+            app:destination="@id/addBillFragment" />
+        <action
+            android:id="@+id/action_confirmBillFragment_to_billItemFragment"
+            app:destination="@id/billItemFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.splitpay.history.HistoryFragment"
+        android:label="history_fragment"
+        tools:layout="@layout/history_fragment" >
+        <action
+            android:id="@+id/action_historyFragment_to_confirmBillFragment"
+            app:destination="@id/confirmBillFragment" />
+    </fragment>
+
+    <action
+        android:id="@+id/action_to_historyFragment"
+        app:destination="@id/historyFragment" />
+    <action
+        android:id="@+id/action_to_addBillFragment"
+        app:destination="@id/addBillFragment" />
+    <action
+        android:id="@+id/action_to_userFragment"
+        app:destination="@id/userFragment" />
+    <fragment
+        android:id="@+id/userFragment"
+        android:name="com.example.splitpay.account.UserFragment"
+        android:label="user_fragment"
+        tools:layout="@layout/user_fragment" >
+        <action
+            android:id="@+id/action_userFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+</navigation>
